@@ -12,73 +12,79 @@ container.appendChild(numberButtons);
 
 const zero = document.createElement('button');
 zero.id = 'zero';
-zero.className = 'numberButtons';
+zero.className = 'nmbrButton';
 zero.innerHTML = '0';
-zero.value = 0 ;
+zero.value = 0;
 numberButtons.appendChild(zero);
 
 const one = document.createElement('button');
 one.id = 'one';
-one.className = 'numberButtons';
+one.className = 'nmbrButton';
 one.innerHTML = '1'
 one.value = 1;
 numberButtons.appendChild(one);
 
 const two = document.createElement('button');
 two.id = 'two';
-two.className = 'numberButtons';
+two.className = 'nmbrButton';
 two.innerHTML = '2';
 two.value = 2;
 numberButtons.appendChild(two);
 
 const three = document.createElement('button');
 three.id = 'three';
-three.className = 'numberButtons';
+three.className = 'nmbrButton';
 three.innerHTML = "3";
-three.value = 4;
+three.value = 3;
 numberButtons.appendChild(three);
 
 const four = document.createElement('button');
 four.id = 'four';
-four.className = 'numberButtons';
-four.innerHTML = '4';
+four.className = 'nmbrButton';
+four.innerHTML = '4'; 
 four.value = 4;
 numberButtons.appendChild(four);
 
 const five = document.createElement('button');
 five.id = 'five';
-five.className = 'numberButtons';
+five.className = 'nmbrButton';
 five.innerHTML = '5';
 five.value = 5;
 numberButtons.appendChild(five);
 
 const six = document.createElement('button');
 six.id = 'six';
-six.className = 'numberButtons';
+six.className = 'nmbrButton';
 six.innerHTML = '6';
 six.value = 6;
 numberButtons.appendChild(six);
 
 const seven = document.createElement('button');
 seven.id = "seven";
-seven.className = 'numberButtons';
+seven.className = 'nmbrButton';
 seven.innerHTML = '7';
 seven.value = 7;
 numberButtons.appendChild(seven);
 
 const eight = document.createElement('button');
 eight.id = 'eight';
-eight.className = 'numberButtons';
+eight.className = 'nmbrButton';
 eight.innerHTML = "8";
 eight.value = 8;
 numberButtons.appendChild(eight);
 
 const nine = document.createElement('button');
 nine.id = 'nine';
-nine.className = 'numberButtons';
+nine.className = 'nmbrButton';
 nine.innerHTML = '9';
 nine.value = 9;
 numberButtons.appendChild(nine);
+
+const decimal = document.createElement('button');
+decimal.id = 'decimal';
+decimal.className = 'decimal';
+decimal.innerHTML = '.';
+numberButtons.appendChild(decimal);
 
 const operatorButtons = document.createElement("div");
 operatorButtons.id = 'operatorButtons';
@@ -121,6 +127,12 @@ clear.className = 'clear';
 clear.innerHTML = 'CLEAR';
 operatorButtons.appendChild(clear);
 
+const backSpace = document.createElement('button');
+backSpace.id = 'delete';
+backSpace.className = 'delete';
+backSpace.innerHTML = 'delete';
+operatorButtons.appendChild(backSpace);
+
 
 let result = document.createElement("span");
 result.id = "result";
@@ -128,83 +140,142 @@ result.id = "result";
 
 display.appendChild(result);
 
-let results = document.getElementById('display');
-results.value = '';
+
 
 const buttons = document.querySelectorAll('.mainContainer');
 
 const maxDigits = 11;
 
-let step = 1;
+const nmbrButton = document.querySelectorAll('.nmbrButton');
+const opButton = document.querySelectorAll('.buttonOp');
+
+
 let a = '';
 let b = '';
 let currentOperator = '';
 let nextValueShouldResetDisplay = false;
 
-buttons.forEach((button) => {button.addEventListener( 'click', (event)=>{
-  const currentDigits = display.textContent.replace(/[^0-9]/g, '').length;
-  if (currentDigits < maxDigits && event.target.innerHTML === 0 || event.target.innerHTML < 10){
+nmbrButton.forEach((button) => {
+  button.addEventListener('click', (event) => {
+     if (nextValueShouldResetDisplay) {
+      result.innerText = '';
+      nextValueShouldResetDisplay = false;
+    }
+
+    const currentDigits = display.textContent.replace(/[^0-9]/g, '').length;
+    if (currentDigits < maxDigits && (Number(event.target.value) === 0 || Number(event.target.value) < 10 )) {
+
+      return result.innerText += event.target.value;
+    };
+
+  })
+});
+
+
+  backSpace.addEventListener('click', (event) => {
+    if (event.target.textContent === 'delete')
+      return result.innerText = display.innerText.slice(0, -1);
+  })
+;
+
+
+
+  clear.addEventListener('click', (event) => {
+    if (event.target.textContent === 'CLEAR') { result.innerText = ''; a = ''; b = ''; currentOperator = ''; nextValueShouldResetDisplay = true; }
+  })
+;
+
+const operators = ['+', '-', '*', '/'];
+
+opButton.forEach((button) => {
+  button.addEventListener('click', (event) => {
+    const clickedOp = event.target.textContent;
+    if (!operators.includes(clickedOp)) return;
+
+     if (currentOperator !== '' && nextValueShouldResetDisplay) {
+      currentOperator = clickedOp;
+      return;
+    }
+
+    if (currentOperator === '') {
+      if (result.textContent === '') return; 
+      a = result.textContent;
+      currentOperator = clickedOp;
+      nextValueShouldResetDisplay = true;
+    } 
+        else if (a !== '' && result.textContent !== '') {
+      b = result.textContent;
+      const calculation = operate(parseFloat(a), parseFloat(b), currentOperator);
+      
+      result.innerText = calculation;
+      a = calculation;
+      b = '';
+      currentOperator = clickedOp;
+      nextValueShouldResetDisplay = true;
+
+        }
+
+    }
+  ) 
+}
+  )
+;
+
+
+  equals.addEventListener('click', () => {
+  
+    if (currentOperator === '' || a === '' || result.textContent === ''||nextValueShouldResetDisplay) return;
+
+      b = result.textContent;
      
-    return results.innerText += event.target.value; 
-  };
-
-})});
-
-buttons.forEach((button) => {
-  button.addEventListener('click', (event) => { 
-    if(event.target.textContent === 'CLEAR')
-    return results.innerText = ''; 
-  })});
-
-
-  buttons.forEach((button) => {
-  button.addEventListener('dblclick', (event) => { 
-    if(event.target.textContent === 'CLEAR')
-     {results.innerText = ''; a = ''; b = ''; currentOperator = ''; step = 1; nextValueShouldResetDisplay = true; }
-  })});
-
-
-buttons.forEach((button) => {
-  button.addEventListener('click', (event) =>{
-    if(event.target.textContent === '+' || event.target.textContent === '-' || event.target.textContent === '/' || event.target.textContent === '*'  ){
-       currentOperator = event.target.textContent; 
-       a = results.innerText;
-       nextValueShouldResetDisplay = true;
-       results.innerText = '';
       
 
-    }})});
+      console.log(a, b, currentOperator);
 
-    buttons.forEach((button) => {
-  button.addEventListener('click', (event) =>{
-    nextValueShouldResetDisplay = false;
-    if( event.target.innerText === '='  ){
+      const calculation = operate(parseFloat(a), parseFloat(b), currentOperator);
+      result.innerText = calculation; 
       
-      b = results.innerText;
-      console.log(a,b, currentOperator);
+      a = calculation ;
+      currentOperator = '';
+      nextValueShouldResetDisplay =true;
+      console.log(a);
+      
+      
+      console.log(currentOperator);
+
+
+
      
-      
-    }})});
-
-  
-
-  
-  //dataCollection will be a 3 step function to collect a,b,and currentOperator. the function will be activated with pressing +,-,*,/
 
 
-
-  function operate(a, b, currentOperator)  {
-  if (currentOperator === '+') return (number(a) + number(b));
-  if (currentOperator === '-') return (number(a) - numebr(b));
-  if (currentOperator === '*') return (number(a) * number(b));
-  if (currentOperator === '/') return (number(a) / number(b));
-    
-  };
+    }
+  )
+;
 
 
 
 
-  
+
+
+
+
+function operate(a, b, currentOperator) {
+  if (currentOperator === '+') return Math.round((a + b) * 100000) / 100000;
+  if (currentOperator === '-') return Math.round((a - b) * 100000) / 100000;
+  if (currentOperator === '*') return Math.round((a * b) * 100000) / 100000;
+  if (currentOperator === '/') {if (b === 0) return 'No Bueno';
+    return Math.round((a / b) * 100000) / 100000;
+  }
+};
+
+
+
+
+
+
+
+
+
 
 
 
