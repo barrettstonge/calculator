@@ -134,8 +134,20 @@ body {
   font-size: 7px;
   font-weight: bold;
   
-  
 }
+
+.delete {
+   border: 1px solid lightgray;
+  border-radius: 0.5pc;
+    
+  }
+
+  #decimal{
+     border: 1px solid lightgray;
+  border-radius: 0.5pc;
+    font-weight: bold;
+  }
+  
 
 
 
