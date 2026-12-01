@@ -252,6 +252,16 @@ opButton.forEach((button) => {
   )
 ;
 
+decimal.addEventListener('click', () => {
+  if (nextValueShouldResetDisplay) {
+    result.innerText = '';
+    nextValueShouldResetDisplay = false;
+  }
+
+  if (!result.textContent.includes('.')) {
+    result.innerText += '.';
+  }});
+
 
 
 
