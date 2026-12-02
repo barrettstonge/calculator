@@ -10,12 +10,7 @@ numberButtons.className = 'numberButtons'
 container.appendChild(numberButtons);
 
 
-const zero = document.createElement('button');
-zero.id = 'zero';
-zero.className = 'nmbrButton';
-zero.innerHTML = '0';
-zero.value = 0;
-numberButtons.appendChild(zero);
+
 
 const one = document.createElement('button');
 one.id = 'one';
@@ -80,6 +75,13 @@ nine.innerHTML = '9';
 nine.value = 9;
 numberButtons.appendChild(nine);
 
+const zero = document.createElement('button');
+zero.id = 'zero';
+zero.className = 'nmbrButton';
+zero.innerHTML = '0';
+zero.value = 0;
+numberButtons.appendChild(zero);
+
 const decimal = document.createElement('button');
 decimal.id = 'decimal';
 decimal.className = 'decimal';
@@ -90,6 +92,18 @@ const operatorButtons = document.createElement("div");
 operatorButtons.id = 'operatorButtons';
 operatorButtons.className = 'buttonOp';
 container.appendChild(operatorButtons);
+
+const clear = document.createElement('button');
+clear.id = 'clear';
+clear.className = 'clear';
+clear.innerHTML = 'CLEAR';
+operatorButtons.appendChild(clear);
+
+const backSpace = document.createElement('button');
+backSpace.id = 'delete';
+backSpace.className = 'delete';
+backSpace.innerHTML = 'DEL';
+operatorButtons.appendChild(backSpace);
 
 const plus = document.createElement('button');
 plus.id = 'plus';
@@ -121,17 +135,7 @@ equals.className = 'equals';
 equals.innerHTML = '=';
 operatorButtons.appendChild(equals);
 
-const clear = document.createElement('button');
-clear.id = 'clear';
-clear.className = 'clear';
-clear.innerHTML = 'CLEAR';
-operatorButtons.appendChild(clear);
 
-const backSpace = document.createElement('button');
-backSpace.id = 'delete';
-backSpace.className = 'delete';
-backSpace.innerHTML = 'delete';
-operatorButtons.appendChild(backSpace);
 
 
 let result = document.createElement("span");
@@ -167,13 +171,26 @@ nmbrButton.forEach((button) => {
 
       return result.innerText += event.target.value;
     };
+   
+  
 
   })
 });
 
+document.addEventListener("keydown", (event) => {
+  
+    if (event.code.startsWith("Digit") || event.code.startsWith("Numpad")) {
+      const digit = event.code.replace(/^(Digit|Numpad)/, "");
+      const currentDigits = display.textContent.replace(/[^0-9]/g, '').length;
+      if (currentDigits < maxDigits &&/^[0-9]$/.test(digit)) {
+        return result.innerText += digit;
+      }
+  }
+});
+
 
   backSpace.addEventListener('click', (event) => {
-    if (event.target.textContent === 'delete')
+    if (event.target.textContent === 'DEL')
       return result.innerText = display.innerText.slice(0, -1);
   })
 ;
