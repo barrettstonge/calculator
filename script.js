@@ -195,6 +195,12 @@ document.addEventListener("keydown", (event) => {
   })
 ;
 
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Delete" || event.key === "Backspace") {
+    return result.innerText = display.innerText.slice(0, -1);
+  }});
+
+
 
 
   clear.addEventListener('click', (event) => {
