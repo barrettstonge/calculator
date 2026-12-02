@@ -28,9 +28,10 @@ body {
 
 #numberButtons {
   display: flex;
- 
+  
+  
   justify-content: space-around;
-  flex-wrap: wrap;
+  flex-wrap: wrap-reverse;
  
 
 
@@ -43,6 +44,7 @@ body {
   max-width: 40px;
   flex-wrap: wrap;
   justify-content: space-around;
+  padding-top: 5px;
  
  
  
@@ -52,6 +54,7 @@ body {
 #zero {
   border: 1px solid lightgray;
   border-radius: 0.5pc;
+  align-self: flex-start;
   
   
 }
@@ -138,7 +141,11 @@ body {
 
 .delete {
    border: 1px solid lightgray;
+    max-width: 40px;
+  min-height: 20px;
+  font-size: 7px;
   border-radius: 0.5pc;
+  font-weight: bold;
     
   }
 
@@ -146,6 +153,7 @@ body {
      border: 1px solid lightgray;
   border-radius: 0.5pc;
     font-weight: bold;
+    align-self: flex-start;
   }
   
 
