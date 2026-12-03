@@ -178,6 +178,10 @@ nmbrButton.forEach((button) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (nextValueShouldResetDisplay) {
+      result.innerText = '';
+      nextValueShouldResetDisplay = false;
+    }
   
     if (event.code.startsWith("Digit") || event.code.startsWith("Numpad")) {
       const digit = event.code.replace(/^(Digit|Numpad)/, "");
@@ -244,6 +248,19 @@ opButton.forEach((button) => {
   )
 ;
 
+document.addEventListener('keydown', (event) => {
+  
+  if (operators.includes(event.key)) {
+    event.preventDefault(); 
+    const matchingButton = Array.from(opButton).find(
+      (button) => button.textContent.trim() === event.key
+    );
+    if (matchingButton) {
+      matchingButton.click();
+    }
+  }
+});
+
 
   equals.addEventListener('click', () => {
   
@@ -275,6 +292,12 @@ opButton.forEach((button) => {
   )
 ;
 
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === '=') {
+    event.preventDefault(); 
+    equals.click();
+  }});
+
 decimal.addEventListener('click', () => {
   if (nextValueShouldResetDisplay) {
     result.innerText = '';
@@ -284,6 +307,12 @@ decimal.addEventListener('click', () => {
   if (!result.textContent.includes('.')) {
     result.innerText += '.';
   }});
+  
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '.') {
+      event.preventDefault(); 
+      decimal.click();
+    }});
 
 
 
